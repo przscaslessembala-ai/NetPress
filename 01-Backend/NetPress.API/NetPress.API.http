@@ -1,0 +1,6 @@
+@NetPress.API_HostAddress = http://localhost:5169
+
+GET {{NetPress.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
