@@ -1,0 +1,50 @@
+@page "/mes-paiements"
+@inject NetPress.Customer.Services.DocumentsClientApi Api
+@inject IJSRuntime JS
+
+<h3>Mes paiements</h3>
+
+@if (_erreur != null) { <p class="text-danger">@_erreur</p> }
+else if (_paiements == null) { <p>Chargement…</p> }
+else if (!_paiements.Any()) { <p>Aucun paiement.</p> }
+else
+{
+    <table class="table">
+        <thead><tr><th>Date</th><th>Commande</th><th>Moyen</th><th>Référence</th><th>Montant</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in _paiements)
+        {
+            <tr>
+                <td>@p.DatePaiement.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@p.NumeroCommande</td>
+                <td>@p.Mode</td>
+                <td>@(p.Reference ?? "-")</td>
+                <td>@p.Montant.ToString("N0") FCFA</td>
+                <td><button class="btn btn-sm btn-primary" @onclick="() => Recu(p)">Reçu PDF</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<NetPress.Shared.Dtos.MesPaiementDto>? _paiements;
+    private string? _erreur;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _paiements = await Api.PaiementsAsync(); }
+        catch (Exception) { _erreur = "Impossible de charger vos paiements."; }
+    }
+
+    private async Task Recu(NetPress.Shared.Dtos.MesPaiementDto p)
+    {
+        try
+        {
+            var octets = await Api.PdfAsync($"api/mes-paiements/{p.Id}/recu");
+            await JS.InvokeVoidAsync("telechargerFichier", $"Recu_{p.NumeroCommande}_{p.Id}.pdf",
+                Convert.ToBase64String(octets), "application/pdf");
+        }
+        catch (Exception) { _erreur = "Téléchargement impossible."; }
+    }
+}

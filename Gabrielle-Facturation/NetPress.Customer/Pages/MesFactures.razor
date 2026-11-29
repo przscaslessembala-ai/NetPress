@@ -1,0 +1,50 @@
+@page "/mes-factures"
+@inject NetPress.Customer.Services.DocumentsClientApi Api
+@inject IJSRuntime JS
+
+<h3>Mes factures</h3>
+
+@if (_erreur != null) { <p class="text-danger">@_erreur</p> }
+else if (_factures == null) { <p>Chargement…</p> }
+else if (!_factures.Any()) { <p>Aucune facture.</p> }
+else
+{
+    <table class="table">
+        <thead><tr><th>Facture</th><th>Date</th><th>Total</th><th>Payé</th><th>Reste</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var f in _factures)
+        {
+            <tr>
+                <td>@f.NumeroFacture</td>
+                <td>@f.DateEmission.ToString("dd/MM/yyyy")</td>
+                <td>@f.Total.ToString("N0") FCFA</td>
+                <td>@f.Paye.ToString("N0") FCFA</td>
+                <td>@f.Reste.ToString("N0") FCFA</td>
+                <td><button class="btn btn-sm btn-primary" @onclick="() => Telecharger(f)">Télécharger</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<NetPress.Shared.Dtos.MesFactureDto>? _factures;
+    private string? _erreur;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _factures = await Api.FacturesAsync(); }
+        catch (Exception) { _erreur = "Impossible de charger vos factures."; }
+    }
+
+    private async Task Telecharger(NetPress.Shared.Dtos.MesFactureDto f)
+    {
+        try
+        {
+            var octets = await Api.PdfAsync($"api/mes-factures/{f.CommandeId}/pdf");
+            await JS.InvokeVoidAsync("telechargerFichier", $"{f.NumeroFacture}.pdf",
+                Convert.ToBase64String(octets), "application/pdf");
+        }
+        catch (Exception) { _erreur = "Téléchargement impossible."; }
+    }
+}
