@@ -1,15 +1,36 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<!-- Utilise le SDK de bibliothèque de classes .NET standard -->
+<Project Sdk="Microsoft.NET.Sdk">
 
-  <ItemGroup>
-    <ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
-    <ProjectReference Include="..\NetPress.Domain\NetPress.Domain.csproj" />
-    <ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
-  </ItemGroup>
+	<!-- Groupe des références vers les autres projets de la solution NetPress -->
+	<ItemGroup>
+		<!-- Référence vers la couche Application (interfaces et modèles applicatifs) -->
+		<ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
+		<!-- Référence vers la couche Domain (entités, énumérations et interfaces de dépôt) -->
+		<ProjectReference Include="..\NetPress.Domain\NetPress.Domain.csproj" />
+		<!-- Référence vers la couche Shared (types et énumérations partagés) -->
+		<ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
+	</ItemGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<!-- Groupe des packages NuGet utilisés par la couche Infrastructure -->
+	<ItemGroup>
+		<!-- Hachage et vérification des mots de passe avec BCrypt (aligné sur NetPress.Application) -->
+		<PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+		<!-- ORM Entity Framework Core -->
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.0" />
+		<!-- Pilote ADO.NET haute performance pour MySQL -->
+		<PackageReference Include="MySqlConnector" Version="2.6.1" />
+		<!-- Fournisseur Entity Framework Core pour MySQL (Pomelo) -->
+		<PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
+	</ItemGroup>
+
+	<!-- Groupe des propriétés générales de compilation du projet -->
+	<PropertyGroup>
+		<!-- Cible le framework .NET 10.0 -->
+		<TargetFramework>net10.0</TargetFramework>
+		<!-- Active les directives using implicites -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Active l'analyse statique des types référence nullables -->
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
 </Project>
