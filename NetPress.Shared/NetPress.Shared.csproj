@@ -1,9 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<!-- Utilise le SDK de bibliothèque de classes .NET standard (sans serveur web ni couche UI) -->
+<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<!-- Groupe des propriétés de compilation du projet -->
+	<PropertyGroup>
+		<!-- Cible le framework .NET 10.0 -->
+		<TargetFramework>net10.0</TargetFramework>
+		<!-- Active les directives using implicites standards de .NET -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Active l'analyse statique des types référence nullables -->
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
 </Project>

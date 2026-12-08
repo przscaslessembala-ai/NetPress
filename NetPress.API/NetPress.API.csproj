@@ -1,19 +1,30 @@
+﻿<!-- Utilise le SDK Web d'ASP.NET Core (fournit WebApplication, Kestrel, middlewares HTTP, etc.) -->
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
+	<!-- Groupe de propriétés générales de compilation du projet -->
+	<PropertyGroup>
+		<!-- Cible .NET 10.0 -->
+		<TargetFramework>net10.0</TargetFramework>
+		<!-- Active l'analyse des types référence nullables (avertissements sur les null potentiels) -->
+		<Nullable>enable</Nullable>
+		<!-- Active les directives using implicites standards de .NET -->
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
-  </ItemGroup>
+	<!-- Groupe des packages NuGet externes -->
+	<ItemGroup>
+		<!-- Ajoute le support OpenAPI natif ASP.NET Core pour .NET 10 -->
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
-    <ProjectReference Include="..\NetPress.Infrastructure\NetPress.Infrastructure.csproj" />
-    <ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
-  </ItemGroup>
+	<!-- Groupe des références vers d'autres projets de la solution NetPress -->
+	<ItemGroup>
+		<!-- Couche application (logique métier / cas d'usage) -->
+		<ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
+		<!-- Couche infrastructure (accès données, services techniques) -->
+		<ProjectReference Include="..\NetPress.Infrastructure\NetPress.Infrastructure.csproj" />
+		<!-- Couche partagée (contrats, DTOs, énumérations communes) -->
+		<ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
+	</ItemGroup>
 
 </Project>

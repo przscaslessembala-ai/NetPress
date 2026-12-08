@@ -1,27 +1,54 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!-- ===================================================================== -->
+	<!-- MODULE 1 : PROPRIÉTÉS GÉNÉRALES DU PROJET DE TEST (.NET 10.0)        -->
+	<!-- ===================================================================== -->
+	<PropertyGroup>
+		<!-- Cible le framework .NET 10.0 -->
+		<TargetFramework>net10.0</TargetFramework>
+		<!-- Active les directives using implicites pour les espaces de noms courants -->
+		<ImplicitUsings>enable</ImplicitUsings>
+		<!-- Active l'analyse stricte des types référence nullables -->
+		<Nullable>enable</Nullable>
+		<!-- Empêche la création d'un package NuGet à partir du projet de tests -->
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <IsPackable>false</IsPackable>
-  </PropertyGroup>
+	<!-- ===================================================================== -->
+	<!-- MODULE 2 : PACKAGES NUGET (RUNNER XUNIT, COUVERTURE ET BCRYPT)       -->
+	<!-- ===================================================================== -->
+	<ItemGroup>
+		<!-- Collecteur de couverture de code -->
+		<PackageReference Include="coverlet.collector" Version="6.0.4" />
+		<!-- SDK d'exécution des tests .NET -->
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+		<!-- Framework d'assertions et d'attributs de test xUnit -->
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<!-- Adaptateur Visual Studio / 'dotnet test' pour xUnit -->
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+		<!-- Requis par AuthServiceTests pour hacher les mots de passe de test avec BCrypt (aligné sur 4.2.0) -->
+		<PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="coverlet.collector" Version="6.0.4" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-    <PackageReference Include="xunit" Version="2.9.3" />
-    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
-  </ItemGroup>
+	<!-- ===================================================================== -->
+	<!-- MODULE 3 : USING GLOBAL XUNIT                                         -->
+	<!-- ===================================================================== -->
+	<ItemGroup>
+		<!-- Rend 'Xunit' (dont [Fact] et Assert) disponible globalement dans le projet -->
+		<Using Include="Xunit" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <Using Include="Xunit" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
-    <ProjectReference Include="..\NetPress.Domain\NetPress.Domain.csproj" />
-    <ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
-  </ItemGroup>
+	<!-- ===================================================================== -->
+	<!-- MODULE 4 : RÉFÉRENCES VERS LES PROJETS NETPRESS                       -->
+	<!-- ===================================================================== -->
+	<ItemGroup>
+		<!-- Couche Application (services métier, validation JWT, DTOs internes) -->
+		<ProjectReference Include="..\NetPress.Application\NetPress.Application.csproj" />
+		<!-- Couche Domaine (entités, énumérations, interfaces du domaine) -->
+		<ProjectReference Include="..\NetPress.Domain\NetPress.Domain.csproj" />
+		<!-- Couche Infrastructure (EF Core/MySQL, dépôts, génération QR et PDF) -->
+		<ProjectReference Include="..\NetPress.Infrastructure\NetPress.Infrastructure.csproj" />
+		<!-- Couche Shared (contrats partagés, rôles, statuts, requêtes/réponses) -->
+		<ProjectReference Include="..\NetPress.Shared\NetPress.Shared.csproj" />
+	</ItemGroup>
 
 </Project>
