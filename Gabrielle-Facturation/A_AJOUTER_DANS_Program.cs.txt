@@ -1,0 +1,38 @@
+using NetPress.Application;
+using NetPress.Application.Abstractions;
+using NetPress.Application.Assistant;
+using NetPress.Application.Email;
+using NetPress.Application.Facturation;
+using NetPress.Application.Pdf;
+using NetPress.Shared;
+
+QuestPDF.Settings.License = QuestPDF.Infrastructure.LicenseType.Community;
+
+builder.Services.AddSingleton(new StockageOptions
+{
+    DossierFactures = builder.Configuration["Stockage:DossierFactures"] ?? "Fichiers/Factures",
+    DossierRecus = builder.Configuration["Stockage:DossierRecus"] ?? "Fichiers/Recus"
+});
+builder.Services.AddSingleton<FacturePdfService>();
+builder.Services.AddSingleton<RecuPdfService>();
+
+builder.Services.AddScoped<INetPressDbContext>(sp => sp.GetRequiredService<NetPressDbContext>());
+builder.Services.AddScoped<IFactureService, FactureService>();
+builder.Services.AddScoped<IPaiementService, PaiementService>();
+builder.Services.AddScoped<IImpayeService, ImpayeService>();
+builder.Services.AddScoped<INotificationEmailService, NotificationEmailService>();
+builder.Services.AddScoped<FideliteService>();
+builder.Services.AddScoped<FinanceService>();
+builder.Services.AddScoped<PromotionService>();
+builder.Services.AddScoped<AssistantFacturationService>();
+
+if (builder.Configuration["Email:Mode"] == "Smtp")
+{
+    var smtp = builder.Configuration.GetSection("Email").Get<SmtpOptions>() ?? new SmtpOptions();
+    builder.Services.AddSingleton(smtp);
+    builder.Services.AddScoped<IEmailService, SmtpEmailService>();
+}
+else
+{
+    builder.Services.AddScoped<IEmailService>(_ => new EmailServiceFichier());
+}
